@@ -1,1 +1,285 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091c">
+<title>AB LAUNCHER</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #10091c;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.wallpaper {
+  min-height: 100vh;
+  padding: 25px 20px;
+  background:
+    radial-gradient(circle at 50% 35%, #54218a 0%, transparent 48%),
+    linear-gradient(160deg, #160b25, #080610);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #d8b5ff;
+  font-size: 14px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.clock {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.time {
+  font-size: 75px;
+  font-weight: 200;
+  letter-spacing: -4px;
+}
+
+.date {
+  color: #d1b5e9;
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+.section {
+  margin-top: 75px;
+}
+
+.section-title {
+  color: #c99aff;
+  font-size: 13px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 10px;
+}
+
+.app {
+  text-align: center;
+  cursor: pointer;
+  color: white;
+  font-size: 12px;
+}
+
+.app-icon {
+  width: 57px;
+  height: 57px;
+  background: linear-gradient(145deg,#7939b5,#32144f);
+  border: 1px solid #a76de0;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  margin: auto auto 9px;
+  box-shadow: 0 5px 20px #0006;
+}
+
+.drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #10091cf5;
+  padding: 30px 20px;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.drawer.active {
+  display: block;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  font-size: 20px;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #7445a1;
+  background: #241535;
+  color: white;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  outline: none;
+}
+
+.drawer .apps {
+  row-gap: 28px;
+}
+
+.close {
+  background: #54217c;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.bottom {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #38204fdd;
+  border: 1px solid #8050ac;
+  border-radius: 25px;
+  padding: 13px 35px;
+  display: flex;
+  gap: 45px;
+  backdrop-filter: blur(15px);
+}
+
+.bottom button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wallpaper">
+
+  <div class="top">
+    <div class="logo">AB.</div>
+    <div>AB GAMES</div>
+  </div>
+
+  <div class="clock">
+    <div class="time" id="time">00:00</div>
+    <div class="date" id="date">Carregando...</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">FAVORITOS</div>
+
+    <div class="apps">
+      <div class="app" onclick="openApp('Telefone')">
+        <div class="app-icon">📞</div>Telefone
+      </div>
+
+      <div class="app" onclick="openApp('Mensagens')">
+        <div class="app-icon">💬</div>Mensagens
+      </div>
+
+      <div class="app" onclick="openApp('Câmera')">
+        <div class="app-icon">📷</div>Câmera
+      </div>
+
+      <div class="app" onclick="openApp('Música')">
+        <div class="app-icon">🎵</div>Música
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom">
+  <button onclick="openDrawer()">▦</button>
+  <button onclick="openApp('Configurações')">⚙</button>
+  <button onclick="openApp('AB GAMES')">◆</button>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <strong>APLICATIVOS</strong>
+    <button class="close" onclick="closeDrawer()">FECHAR</button>
+  </div>
+
+  <input class="search" id="search"
+    placeholder="Pesquisar aplicativo..."
+    oninput="filterApps()">
+
+  <div class="apps" id="allApps">
+
+    <div class="app"><div class="app-icon">📞</div>Telefone</div>
+    <div class="app"><div class="app-icon">💬</div>Mensagens</div>
+    <div class="app"><div class="app-icon">📷</div>Câmera</div>
+    <div class="app"><div class="app-icon">🎵</div>Música</div>
+    <div class="app"><div class="app-icon">🌐</div>Internet</div>
+    <div class="app"><div class="app-icon">🖼️</div>Galeria</div>
+    <div class="app"><div class="app-icon">🎮</div>Jogos</div>
+    <div class="app"><div class="app-icon">⚙️</div>Ajustes</div>
+  </div>
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("time").textContent =
+    now.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("pt-BR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+function openDrawer() {
+  document.getElementById("drawer").classList.add("active");
+}
+
+function closeDrawer() {
+  document.getElementById("drawer").classList.remove("active");
+}
+
+function openApp(name) {
+  alert(name + " selecionado!");
+}
+
+function filterApps() {
+  const value = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll("#allApps .app")
+    .forEach(app => {
+      app.style.display =
+        app.textContent.toLowerCase().includes(value)
+        ? "" : "none";
+    });
+}
+</script>
+
+</body>
+  </html>
+  
