@@ -4,282 +4,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10091c">
-<title>AB LAUNCHER</title>
+<title>AB CAMERA</title>
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #10091c;
+  background: #080808;
   color: white;
+  font-family: Arial, sans-serif;
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
-.wallpaper {
-  min-height: 100vh;
-  padding: 25px 20px;
-  background:
-    radial-gradient(circle at 50% 35%, #54218a 0%, transparent 48%),
-    linear-gradient(160deg, #160b25, #080610);
-}
-
-.top {
+header {
+  height: 70px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #d8b5ff;
-  font-size: 14px;
+  padding: 0 20px;
+  background: #111;
+  border-bottom: 1px solid #292929;
 }
 
 .logo {
-  font-size: 20px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.clock {
-  text-align: center;
-  margin-top: 100px;
-}
-
-.time {
-  font-size: 75px;
-  font-weight: 200;
-  letter-spacing: -4px;
-}
-
-.date {
-  color: #d1b5e9;
-  margin-top: 5px;
-  font-size: 15px;
-}
-
-.section {
-  margin-top: 75px;
-}
-
-.section-title {
-  color: #c99aff;
-  font-size: 13px;
-  margin-bottom: 20px;
-  letter-spacing: 2px;
-}
-
-.apps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px 10px;
-}
-
-.app {
-  text-align: center;
-  cursor: pointer;
-  color: white;
-  font-size: 12px;
-}
-
-.app-icon {
-  width: 57px;
-  height: 57px;
-  background: linear-gradient(145deg,#7939b5,#32144f);
-  border: 1px solid #a76de0;
-  border-radius: 19px;
-  display: grid;
-  place-items: center;
   font-size: 25px;
-  margin: auto auto 9px;
-  box-shadow: 0 5px 20px #0006;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
-.drawer {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #10091cf5;
-  padding: 30px 20px;
-  z-index: 10;
-  overflow-y: auto;
+.logo span {
+  color: #a855f7;
 }
 
-.drawer.active {
-  display: block;
+.pro {
+  color: #c084fc;
+  border: 1px solid #9333ea;
+  padding: 6px 12px;
+  border-radius: 20px;
 }
 
-.drawer-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 25px;
-  font-size: 20px;
-}
-
-.search {
-  width: 100%;
+main {
+  max-width: 600px;
+  margin: auto;
   padding: 15px;
-  border: 1px solid #7445a1;
-  background: #241535;
-  color: white;
-  border-radius: 14px;
-  margin-bottom: 30px;
-  outline: none;
 }
 
-.drawer .apps {
-  row-gap: 28px;
-}
-
-.close {
-  background: #54217c;
-  color: white;
-  border: none;
-  padding: 8px 15px;
-  border-radius: 10px;
-  font-size: 15px;
-}
-
-.bottom {
-  position: fixed;
-  bottom: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #38204fdd;
-  border: 1px solid #8050ac;
-  border-radius: 25px;
-  padding: 13px 35px;
+.camera-area {
+  background: #171717;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  min-height: 350px;
   display: flex;
-  gap: 45px;
-  backdrop-filter: blur(15px);
+  align-items: center;
+  justify-content: center;
 }
 
-.bottom button {
-  border: none;
-  background: transparent;
+video {
+  width: 100%;
+  display: block;
+  max-height: 65vh;
+  object-fit: cover;
+}
+
+#placeholder {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+}
+
+#photo {
+  display: none;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  background: #25202c;
   color: white;
-  font-size: 23px;
+  border: 1px solid #48305e;
+  padding: 15px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: bold;
   cursor: pointer;
+}
+
+button:active {
+  background: #9333ea;
+}
+
+.capture {
+  background: #9333ea;
+  border: 5px solid #d8b4fe;
+  border-radius: 50%;
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  padding: 0;
+}
+
+.capture-area {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.zoom-area {
+  margin-top: 20px;
+  text-align: center;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #a855f7;
+  margin-top: 12px;
+}
+
+.gallery {
+  margin-top: 25px;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+.gallery h3 {
+  margin-bottom: 15px;
+}
+
+#photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+#photos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.status {
+  text-align: center;
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="wallpaper">
+<header>
+  <div class="logo">AB <span>CAMERA</span></div>
+  <div class="pro">PRO 1.0</div>
+</header>
 
-  <div class="top">
-    <div class="logo">AB.</div>
-    <div>AB GAMES</div>
+<main>
+
+<div class="camera-area">
+  <div id="placeholder">
+    <h2>📸 AB CAMERA</h2>
+    <p>Inicie a câmera para fotografar.</p>
   </div>
 
-  <div class="clock">
-    <div class="time" id="time">00:00</div>
-    <div class="date" id="date">Carregando...</div>
-  </div>
+  <video id="video" autoplay playsinline
+    style="display:none"></video>
 
-  <div class="section">
-    <div class="section-title">FAVORITOS</div>
-
-    <div class="apps">
-      <div class="app" onclick="openApp('Telefone')">
-        <div class="app-icon">📞</div>Telefone
-      </div>
-
-      <div class="app" onclick="openApp('Mensagens')">
-        <div class="app-icon">💬</div>Mensagens
-      </div>
-
-      <div class="app" onclick="openApp('Câmera')">
-        <div class="app-icon">📷</div>Câmera
-      </div>
-
-      <div class="app" onclick="openApp('Música')">
-        <div class="app-icon">🎵</div>Música
-      </div>
-    </div>
-  </div>
-
+  <img id="photo">
 </div>
 
-<div class="bottom">
-  <button onclick="openDrawer()">▦</button>
-  <button onclick="openApp('Configurações')">⚙</button>
-  <button onclick="openApp('AB GAMES')">◆</button>
+<div class="controls">
+  <button onclick="startCamera('environment')">
+    TRASEIRA
+  </button>
+
+  <button onclick="startCamera('user')">
+    FRONTAL
+  </button>
+
+  <button onclick="stopCamera()">
+    DESLIGAR
+  </button>
 </div>
 
-<div class="drawer" id="drawer">
-  <div class="drawer-header">
-    <strong>APLICATIVOS</strong>
-    <button class="close" onclick="closeDrawer()">FECHAR</button>
-  </div>
-
-  <input class="search" id="search"
-    placeholder="Pesquisar aplicativo..."
-    oninput="filterApps()">
-
-  <div class="apps" id="allApps">
-
-    <div class="app"><div class="app-icon">📞</div>Telefone</div>
-    <div class="app"><div class="app-icon">💬</div>Mensagens</div>
-    <div class="app"><div class="app-icon">📷</div>Câmera</div>
-    <div class="app"><div class="app-icon">🎵</div>Música</div>
-    <div class="app"><div class="app-icon">🌐</div>Internet</div>
-    <div class="app"><div class="app-icon">🖼️</div>Galeria</div>
-    <div class="app"><div class="app-icon">🎮</div>Jogos</div>
-    <div class="app"><div class="app-icon">⚙️</div>Ajustes</div>
-  </div>
+<div class="capture-area">
+  <button class="capture" onclick="takePhoto()"></button>
+  <p style="margin-top:10px;color:#aaa">
+    CAPTURAR FOTO
+  </p>
 </div>
+
+<div class="controls">
+  <button onclick="toggleFlash()">FLASH</button>
+  <button onclick="downloadPhoto()">SALVAR FOTO</button>
+  <button onclick="clearPreview()">VOLTAR</button>
+</div>
+
+<div class="zoom-area">
+  <p>ZOOM: <span id="zoomValue">1x</span></p>
+  <input type="range" min="1" max="3"
+    step="0.1" value="1" id="zoom">
+</div>
+
+<div class="gallery">
+  <h3>MINHA GALERIA</h3>
+  <div id="photos"></div>
+</div>
+
+<p class="status" id="status">
+  AB CAMERA • AGUARDANDO
+</p>
+
+</main>
+
+<footer>
+  AB GAMES ORIGINAL © 2026
+  <br><br>
+  CAPTURE YOUR MOMENT.
+</footer>
 
 <script>
-function updateClock() {
-  const now = new Date();
+const video = document.getElementById("video");
+const photo = document.getElementById("photo");
+const placeholder = document.getElementById("placeholder");
+const statusText = document.getElementById("status");
 
-  document.getElementById("time").textContent =
-    now.toLocaleTimeString("pt-BR", {
-      hour: "2-digit",
-      minute: "2-digit"
+let stream = null;
+let currentPhoto = null;
+let flashOn = false;
+
+async function startCamera(facing) {
+  try {
+    stopCamera();
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: { ideal: facing },
+        width: { ideal: 1920 },
+        height: { ideal: 1080 }
+      }
     });
 
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("pt-BR", {
-      weekday: "long",
-      day: "numeric",
-      month: "long"
-    });
+    video.srcObject = stream;
+    video.style.display = "block";
+    photo.style.display = "none";
+    placeholder.style.display = "none";
+
+    statusText.textContent = "CÂMERA ATIVA";
+
+  } catch (error) {
+    statusText.textContent =
+      "Não foi possível acessar a câmera. Verifique as permissões.";
+  }
 }
 
-updateClock();
-setInterval(updateClock, 1000);
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
 
-function openDrawer() {
-  document.getElementById("drawer").classList.add("active");
+  video.srcObject = null;
+  video.style.display = "none";
+  placeholder.style.display = "block";
+
+  statusText.textContent = "CÂMERA DESLIGADA";
 }
 
-function closeDrawer() {
-  document.getElementById("drawer").classList.remove("active");
+function takePhoto() {
+  if (!stream || !video.videoWidth) {
+    alert("Ligue a câmera primeiro!");
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  const context = canvas.getContext("2d");
+  context.drawImage(video, 0, 0);
+
+  currentPhoto = canvas.toDataURL("image/jpeg", 0.95);
+
+  photo.src = currentPhoto;
+  photo.style.display = "block";
+
+  document.getElementById("photos").innerHTML +=
+    `<img src="${currentPhoto}" alt="Foto capturada">`;
+
+  statusText.textContent = "FOTO CAPTURADA!";
 }
 
-function openApp(name) {
-  alert(name + " selecionado!");
+function downloadPhoto() {
+  if (!currentPhoto) {
+    alert("Tire uma foto primeiro!");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = currentPhoto;
+  link.download = "AB-CAMERA-FOTO.jpg";
+  link.click();
 }
 
-function filterApps() {
-  const value = document.getElementById("search")
-    .value.toLowerCase();
-
-  document.querySelectorAll("#allApps .app")
-    .forEach(app => {
-      app.style.display =
-        app.textContent.toLowerCase().includes(value)
-        ? "" : "none";
-    });
+function clearPreview() {
+  photo.style.display = "none";
+  currentPhoto = null;
 }
+
+function toggleFlash() {
+  if (!stream) {
+    alert("Ligue a câmera primeiro!");
+    return;
+  }
+
+  const track = stream.getVideoTracks()[0];
+  const capabilities = track.getCapabilities();
+
+  if (!capabilities.torch) {
+    alert("Flash não suportado neste navegador ou câmera.");
+    return;
+  }
+
+  flashOn = !flashOn;
+
+  track.applyConstraints({
+    advanced: [{ torch: flashOn }]
+  }).catch(() => {
+    flashOn = !flashOn;
+    alert("Não foi possível alterar o flash.");
+  });
+}
+
+document.getElementById("zoom").addEventListener(
+  "input", function() {
+    const value = Number(this.value);
+
+    document.getElementById("zoomValue").textContent =
+      value.toFixed(1) + "x";
+
+    video.style.transform = `scale(${value})`;
+  }
+);
 </script>
 
 </body>
-  </html>
-  
+</html>
